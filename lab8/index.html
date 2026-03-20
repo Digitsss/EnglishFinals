@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starborn | Student Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="overlay"></div>
+    <div id="star-container"></div>
+
+    <header>
+        <nav>
+            <a href="#home" class="logo">++ Vincent Gabriel Mariano ++</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#rpw">RPW</a></li>
+                <li><a href="#form">Form</a></li>
+                <li><a href="#reflection">Reflection</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h1>Specialized English<br>Program</h1>
+        <p>SYSTEM LOG: STUDENT PORTFOLIO ONLINE.</p>
+        <br>
+        <a href="#about" class="btn">INITIALIZE DATA</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">ABOUT_ME</h2>
+        <div class="solid-panel">
+            <p>
+                > INITIALIZING BIOGRAPHY SEQUENCE...
+            </p>
+            <p>
+                I introduce myself as Vincent Gabriel B. Mariano, a BS Cybersecurity student who originates from the picturesque town of Los Baños in Laguna. My career path leads me to digital defense because I possess a strong passion for both cybersecurity and technological advancement, which I consider essential for achieving success in this field.
+            </p>
+            <p>
+                My daily routine consists of studying network security, while I take breaks to eat chicken adobo, which I consider my favorite dish, and to play Pokémon, especially my preferred character Sableye. 
+            </p>
+            <p>
+                I value the balance between professional growth and personal interests, and I strive to approach my studies with the same high energy and engaging spirit I’ve experienced from my favorite mentors this semester.
+            </p>
+            <p>
+                STATUS: READY FOR EVALUATION.
+            </p>
+        </div>
+    </section>
+
+    <section id="rpw">
+        <h2 class="section-title">READING_PROCESS_WORKSHEET</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <iframe src="Flipped Act 1 English.pdf" class="pdf-container" title="RPW 1"></iframe>
+                <div class="project-content">
+                    <h3>Worksheet 1</h3>
+                </div>
+            </div>
+            <div class="project-card">
+                <iframe src="Flipped  Act 2 English-1.pdf" class="pdf-container" title="RPW 2"></iframe>
+                <div class="project-content">
+                    <h3>Worksheet 2</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="form">
+        <h2 class="section-title">RESPONSE_FORM</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <iframe src="Response1.pdf" class="pdf-container" title="Response Form 1"></iframe>
+                <div class="project-content">
+                    <h3>Response 1</h3>
+                </div>
+            </div>
+            <div class="project-card">
+                <iframe src="Response2.pdf" class="pdf-container" title="Response Form 2"></iframe>
+                <div class="project-content">
+                    <h3>Response 2</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reflection">
+        <h2 class="section-title">COURSE_REFLECTION</h2>
+        <div class="solid-panel">
+            <p>
+                The lessons achieved their full impact because Sir Eli used his teaching style which made him the most entertaining and engaging teacher I experienced during this academic term. His energetic teaching style combined with his friendly demeanor made all lectures feel like authentic conversations instead of school duties. The instructor created a fresh classroom atmosphere because he established an open communication system which helped students understand advanced personality theories through everyday examples. The instructor developed a lively classroom space which made me feel safe to share my thoughts and take part in all academic talks.
+            </p>
+            <p>
+                The course taught me professional behavior and stress handling and resilience through its classroom structure and practical "soft skill" toolset which I received. The active listening process along with non-verbal communication techniques helped me develop new skills which I will use during my upcoming work. The course has provided me with real academic knowledge and enjoyable experiences which I will use during my time as a Tamaraw student.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 STARFORGE. END OF LINE.</p>
+    </footer>
+
+    <script>
+        const container = document.getElementById('star-container');
+
+        function generateDotStars() {
+            const count = 100;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.classList.add('dot-star');
+                
+                star.style.width = Math.random() > 0.5 ? '1px' : '2px';
+                star.style.height = star.style.width;
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                
+                star.style.animationDuration = `${Math.random() * 3 + 1}s`;
+                star.style.animationDelay = `${Math.random() * 2}s`;
+
+                container.appendChild(star);
+            }
+        }
+
+        function generateCrossStars() {
+            const count = 8;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.classList.add('cross-star');
+                
+                star.style.left = `${Math.random() * 90 + 5}vw`;
+                star.style.top = `${Math.random() * 90 + 5}vh`;
+                
+                star.style.animationDuration = `${Math.random() * 5 + 4}s`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+
+                container.appendChild(star);
+            }
+        }
+
+        function spawnShootingStar() {
+            const shootingStar = document.createElement('div');
+            shootingStar.classList.add('shooting-star');
+
+            const top = Math.random() * 50; 
+            const right = Math.random() * 50; 
+            
+            shootingStar.style.top = `${top}vh`;
+            shootingStar.style.right = `${right}vw`;
+
+            container.appendChild(shootingStar);
+
+            setTimeout(() => {
+                shootingStar.remove();
+            }, 2100);
+
+            const nextSpawnDelay = Math.random() * 6000 + 4000;
+            setTimeout(spawnShootingStar, nextSpawnDelay);
+        }
+
+        window.onload = () => {
+            generateDotStars();
+            generateCrossStars();
+            
+            setTimeout(spawnShootingStar, 3000);
+        };
+    </script>
+</body>
+</html>
